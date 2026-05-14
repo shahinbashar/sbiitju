@@ -1,8 +1,5 @@
-import {
-  technicalSkills,
-  professionalSkills,
-  englishSkills,
-} from "@/lib/data";
+import { professionalSkills, englishSkills } from "@/lib/data";
+import type { Skill } from "@/lib/content";
 import { Section } from "./Section";
 
 function Bar({ level, max = 10 }: { level: number; max?: number }) {
@@ -29,7 +26,7 @@ function Stars({ level, max = 5 }: { level: number; max?: number }) {
   );
 }
 
-export function Skills() {
+export function Skills({ technicalSkills }: { technicalSkills: Skill[] }) {
   return (
     <Section id="skills" eyebrow="02. Skills" title="What I work with">
       <div className="grid lg:grid-cols-3 gap-8">

@@ -1,7 +1,7 @@
-import { experience } from "@/lib/data";
+import type { Experience as ExperienceItem } from "@/lib/content";
 import { Section } from "./Section";
 
-export function Experience() {
+export function Experience({ experience }: { experience: ExperienceItem[] }) {
   return (
     <Section id="experience" eyebrow="03. Experience" title="Where I've worked">
       <ol className="relative border-l border-white/10 ml-3">
