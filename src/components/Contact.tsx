@@ -1,14 +1,11 @@
-import { profile } from "@/lib/data";
+import type { PublicProfile } from "@/lib/content";
 
-export function Contact() {
+export function Contact({ profile }: { profile: PublicProfile }) {
   return (
-    <section
-      id="contact"
-      className="scroll-mt-24 py-32 border-t border-white/5"
-    >
+    <section id="contact" className="scroll-mt-24 py-32 border-t border-white/5">
       <div className="mx-auto max-w-3xl px-6 text-center">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-400 mb-4">
-          06. What&apos;s next
+          07. What&apos;s next
         </p>
         <h2 className="text-4xl md:text-5xl font-semibold tracking-tight text-white mb-5">
           Get in touch
@@ -25,19 +22,33 @@ export function Contact() {
           Say hello
         </a>
         <div className="mt-16 flex items-center justify-center gap-6 text-slate-500 text-sm">
-          <a
-            href={profile.github}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-cyan-400 transition"
-          >
-            GitHub
-          </a>
-          <span>·</span>
-          <a
-            href={`mailto:${profile.email}`}
-            className="hover:text-cyan-400 transition"
-          >
+          {profile.github ? (
+            <>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-cyan-400 transition"
+              >
+                GitHub
+              </a>
+              <span>·</span>
+            </>
+          ) : null}
+          {profile.linkedin ? (
+            <>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-cyan-400 transition"
+              >
+                LinkedIn
+              </a>
+              <span>·</span>
+            </>
+          ) : null}
+          <a href={`mailto:${profile.email}`} className="hover:text-cyan-400 transition">
             {profile.email}
           </a>
         </div>
